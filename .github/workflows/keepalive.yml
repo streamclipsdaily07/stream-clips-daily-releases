@@ -1,0 +1,13 @@
+name: Supabase Keep-Alive
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Harmlose Abfrage (öffentlicher Publishable Key, wie im Programm)
+        run: |
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" -X POST "https://lghzodbxzyyptdvccspb.supabase.co/rest/v1/rpc/my_channel"             -H "apikey: sb_publishable_LR6byhas0niRf0QSx1rJ5g_Nxhv8KRY" -H "Content-Type: application/json" -d '{}'
